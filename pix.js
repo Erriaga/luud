@@ -98,8 +98,14 @@ async function createMercadoPagoPayment({ token, amount, description, email, ext
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message = (data && data.message) || (data && data.cause && data.cause[0] && data.cause[0].description) || 'Falha ao criar a cobrança Pix.';
-    throw new Error(message);
+    // A mensagem do gateway pode vir em português ou em outro idioma.
+    // Ela fica no log do servidor; o cliente recebe uma mensagem interna
+    // estável, que pode ser traduzida pela interface.
+    const gatewayMessage = (data && data.message) ||
+      (data && data.cause && data.cause[0] && data.cause[0].description) ||
+      'resposta sem detalhe';
+    console.error('[pix] falha ao criar a cobrança:', gatewayMessage);
+    throw new Error('Falha ao criar a cobrança Pix.');
   }
 
   const transaction = (data.point_of_interaction && data.point_of_interaction.transaction_data) || {};

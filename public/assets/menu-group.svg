@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Escudo: forma principal -->
+    <path d="M 64 12 
+             L 108 28 
+             L 108 58 
+             C 108 82, 90 102, 64 116 
+             C 38 102, 20 82, 20 58 
+             L 20 28 
+             Z" />
+    
+    <!-- Estrela central -->
+    <polygon points="64,32 68,44 80,44 70,52 74,64 64,56 54,64 58,52 48,44 60,44" />
+    
+  </g>
+</svg>

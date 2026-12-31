@@ -1,5 +1,8 @@
 .env
 .env.local
 data/*.json
+data/avatars/
 node_modules/
 *.log
+clientID.env
+data/*.sqlite*

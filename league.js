@@ -13,7 +13,7 @@
  *    dentro do matchmaking da Liga: vencendo 2 de 3 o jogador sobe
  *    de tier com 0 pontos; perdendo 2 de 3 ele continua no tier com
  *    60 pontos;
- *  - No tier S a promoção para SS depende de 100 pontos E da posição
+ *  - No tier S a promoção para SS depende de 1000 pontos E da posição
  *    entre os 100 melhores jogadores do tier S.
  *
  * A pontuação de cada partida da Liga:
@@ -33,12 +33,20 @@ const TIER_COLORS = {
   SS: '#EF5350'
 };
 
-const TIER_POINTS = 100;          // pontos para completar o tier
+const TIER_POINTS = 100;          // pontos para completar um tier (F..A e S)
+const SS_TIER_POINTS = 1000;      // pontos no tier S para disputar o SS
 const PROMOTION_WINS = 2;         // vitórias na melhor de 3 para subir
 const PROMOTION_LOSSES = 2;       // derrotas na melhor de 3 para ficar
 const SERIES_LOSS_POINTS = 60;    // pontos mantidos ao perder a melhor de 3
 const SS_RANKING_SIZE = 100;      // posições necessárias para o tier SS
 const MATCH_TARGET = 4;           // pontos que encerram a partida
+
+// Pontos necessários para completar o tier atual:
+// 100 nos tiers F..A e no SS (não promove mais), 1000 no tier S
+// (a disputa pelo SS é o topo da Liga)
+function tierPoints(tier) {
+  return normalizeTier(tier) === 'S' ? SS_TIER_POINTS : TIER_POINTS;
+}
 
 // Normaliza o tier recebido (sempre devolve um tier válido)
 function normalizeTier(tier) {
@@ -88,9 +96,10 @@ function pointsDelta(playerScore, opponentScore) {
   return mine > theirs ? base : -base;
 }
 
-// Os pontos nunca passam do intervalo do tier (100 pontos)
-function clampPoints(points) {
-  return Math.min(TIER_POINTS, Math.max(0, Number(points) || 0));
+// Os pontos nunca passam do intervalo do tier (100 pontos nos tiers
+// F..A e no SS, 1000 pontos no tier S)
+function clampPoints(points, tier) {
+  return Math.min(tierPoints(tier), Math.max(0, Number(points) || 0));
 }
 
 // Resultado da melhor de 3: 'promoted', 'demoted' ou null (em andamento)
@@ -122,7 +131,7 @@ function applyMatchResult(standing, playerScore, opponentScore, options = {}) {
 
   // Tier máximo: nada a fazer além da pontuação normal
   if (next.tier === 'SS') {
-    next.points = clampPoints(next.points + delta);
+    next.points = clampPoints(next.points + delta, 'SS');
     next.promotionPending = false;
     return { ...next, delta, won, promoted: false, seriesFinished: false };
   }
@@ -152,10 +161,15 @@ function applyMatchResult(standing, playerScore, opponentScore, options = {}) {
   }
 
   // Partida normal: soma (ou subtrai) os pontos do placar
-  next.points = clampPoints(next.points + delta);
+  next.points = clampPoints(next.points + delta, next.tier);
 
-  // Chegou a 100 pontos: fica pendente de promoção
-  if (!next.promotionPending && next.points >= TIER_POINTS) {
+  if (next.tier === 'S') {
+    // S -> SS: não existe melhor de 3 aqui — o jogador precisa dos
+    // 1000 pontos do tier S para disputar as 100 vagas do ranking.
+    // Recalculado a cada partida: caiu dos 1000, sai da disputa.
+    next.promotionPending = next.points >= SS_TIER_POINTS;
+  } else if (!next.promotionPending && next.points >= TIER_POINTS) {
+    // Chegou a 100 pontos nos tiers F..A: fica pendente de promoção
     next.promotionPending = true;
   }
 
@@ -174,14 +188,17 @@ function applyMatchResult(standing, playerScore, opponentScore, options = {}) {
 // Resumo da situação do jogador na Liga (usado na interface)
 function describeStanding(standing) {
   const tier = normalizeTier(standing && standing.tier);
-  const points = clampPoints(standing && standing.points);
+  const points = clampPoints(standing && standing.points, tier);
   const pending = Boolean(standing && standing.promotionPending);
   const seriesWins = Number(standing && standing.seriesWins) || 0;
   const seriesLosses = Number(standing && standing.seriesLosses) || 0;
+  const target = tierPoints(tier);
   return {
     tier,
     tierColor: tierColor(tier),
     points,
+    // Total de pontos do tier atual (100 nos tiers comuns, 1000 no S)
+    pointsTarget: target,
     wins: Number(standing && standing.wins) || 0,
     losses: Number(standing && standing.losses) || 0,
     seriesWins,
@@ -191,7 +208,32 @@ function describeStanding(standing) {
     seriesTarget: PROMOTION_WINS,
     promotionPending: pending,
     nextTier: nextTier(tier),
-    pointsToNextTier: Math.max(0, TIER_POINTS - points)
+    pointsToNextTier: Math.max(0, target - points)
+  };
+}
+
+/**
+ * Regras do sistema de tiers em formato de dados, para a tela
+ * explicativa do cliente. Os números saem daqui (fonte da verdade) -
+ * o cliente não inventa pontuação nem nomes de tier.
+ */
+function describeGuide() {
+  return {
+    tiers: TIERS.map(tier => ({ tier, color: TIER_COLORS[tier], points: tierPoints(tier) })),
+    pointsPerTier: TIER_POINTS,
+    ssPoints: SS_TIER_POINTS,
+    promotionWins: PROMOTION_WINS,
+    promotionLosses: PROMOTION_LOSSES,
+    seriesLossPoints: SERIES_LOSS_POINTS,
+    ssRankingSize: SS_RANKING_SIZE,
+    matchTarget: MATCH_TARGET,
+    // Tabela de pontos por placar (vitória): a derrota tira o mesmo valor
+    pointsTable: [
+      { score: `${MATCH_TARGET} x 0`, points: pointsDelta(MATCH_TARGET, 0) },
+      { score: `${MATCH_TARGET} x 1`, points: pointsDelta(MATCH_TARGET, 1) },
+      { score: `${MATCH_TARGET} x 2`, points: pointsDelta(MATCH_TARGET, 2) },
+      { score: `${MATCH_TARGET} x 3`, points: pointsDelta(MATCH_TARGET, 3) }
+    ]
   };
 }
 
@@ -199,6 +241,7 @@ module.exports = {
   TIERS,
   TIER_COLORS,
   TIER_POINTS,
+  SS_TIER_POINTS,
   PROMOTION_WINS,
   PROMOTION_LOSSES,
   SERIES_LOSS_POINTS,
@@ -210,9 +253,11 @@ module.exports = {
   nextTier,
   previousTier,
   tierColor,
+  tierPoints,
   pointsDelta,
   clampPoints,
   seriesDecision,
   applyMatchResult,
-  describeStanding
+  describeStanding,
+  describeGuide
 };

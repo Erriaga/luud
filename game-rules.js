@@ -1,5 +1,8 @@
 'use strict';
 
+// Constantes compartilhadas com o cliente (game.html)
+const { MAIN_PATH, TRACK_LENGTH, START_INDEX, STAR_CELLS, CLOCKWISE_COLORS } = require('./game-constants');
+
 /**
  * REGRAS DO LUDO NO SERVIDOR
  * ------------------------------------------------------------------
@@ -15,39 +18,22 @@
 
 const crypto = require('crypto');
 
-const TRACK_LENGTH = 52;
+// Constante carregada de game-constants.js
 const FIRST_HOME_POSITION = 51;
 const FINAL_POSITION = 56;
 const TOKENS_PER_PLAYER = 4;
 
 const COLORS = ['RED', 'GREEN', 'YELLOW', 'BLUE'];
-const CLOCKWISE_COLORS = ['BLUE', 'RED', 'GREEN', 'YELLOW'];
+// Constante carregada de game-constants.js
 
 // Posição inicial de cada cor no percurso principal
-const START_INDEX = { RED: 0, GREEN: 13, YELLOW: 26, BLUE: 39 };
+// Constante carregada de game-constants.js
 
 // Percurso principal (mesma geometria do tabuleiro do cliente)
-const MAIN_PATH = [
-  [6, 1], [6, 2], [6, 3], [6, 4], [6, 5],
-  [5, 6], [4, 6], [3, 6], [2, 6], [1, 6], [0, 6],
-  [0, 7],
-  [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8],
-  [6, 9], [6, 10], [6, 11], [6, 12], [6, 13], [6, 14],
-  [7, 14],
-  [8, 14], [8, 13], [8, 12], [8, 11], [8, 10], [8, 9],
-  [9, 8], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8],
-  [14, 7],
-  [14, 6], [13, 6], [12, 6], [11, 6], [10, 6], [9, 6],
-  [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0],
-  [7, 0],
-  [6, 0]
-];
+// Constante carregada de game-constants.js
 
 // Casas seguras (as estrelas do tabuleiro)
-const STAR_CELLS = [
-  { r: 6, c: 1 }, { r: 2, c: 6 }, { r: 1, c: 8 }, { r: 6, c: 12 },
-  { r: 8, c: 13 }, { r: 12, c: 8 }, { r: 13, c: 6 }, { r: 8, c: 2 }
-];
+// Constante carregada de game-constants.js
 
 /**
  * Sorteio criptográfico do dado (1 a 6). O valor nunca vem do cliente.
@@ -268,6 +254,60 @@ function applyMove(state, slot, tokenIdx) {
 }
 
 /**
+ * Escolhe a melhor peça para o bot que assumiu um slot abandoned:
+ * prioriza capturar, depois salvar a peça e por fim avançar a peça
+ * mais adiantada. Devolve -1 quando não há jogada legal.
+ */
+function chooseBotTokenIndex(state, slot, roll) {
+  const color = colorOfSlot(state, slot);
+  if (!color) return -1;
+
+  const legal = validTokenIndices(state, slot, roll);
+  if (!legal.length) return -1;
+
+  const tokens = state.tokens[color] || [];
+  let bestIndex = -1;
+  let bestScore = -Infinity;
+
+  legal.forEach(idx => {
+    const from = tokens[idx];
+    const to = from === -1 ? 0 : from + roll;
+    let score = 0;
+
+    // Captura: derruba uma peça adversária
+    if (to < FIRST_HOME_POSITION && !isSafeCell(color, to)) {
+      const mainIdx = mainPathIndex(color, to);
+      state.slots.forEach(other => {
+        if (other.color === color) return;
+        if (isSameTeam(state, color, other.color)) return;
+        (state.tokens[other.color] || []).forEach(pos => {
+          if (pos >= 0 && pos < FIRST_HOME_POSITION && mainPathIndex(other.color, pos) === mainIdx) {
+            score += 120;
+          }
+        });
+      });
+    }
+
+    // Salvar a peça (última casa) vale muito
+    if (to === FINAL_POSITION) score += 90;
+    else if (to >= FIRST_HOME_POSITION) score += 45;
+
+    // Peça mais avançada no percurso
+    score += to === 0 ? 10 : to;
+
+    // Sair da base com 6 abre mais caminhos
+    if (from === -1) score += 8;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestIndex = idx;
+    }
+  });
+
+  return bestIndex;
+}
+
+/**
  * Próximo slot na ordem do turno.
  */
 function nextSlot(state, slot) {
@@ -338,6 +378,7 @@ module.exports = {
   rollForTurn,
   validTokenIndices,
   applyMove,
+  chooseBotTokenIndex,
   nextSlot,
   checkWinner,
   teamStandings,

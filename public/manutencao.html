@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUUD — Estamos em manutenção</title>
+  <link rel="icon" href="/assets/favicon.ico?v=3" type="image/x-icon" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', 'Segoe UI', sans-serif;
+      background-color: #020617;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Fundo com efeito de brilho suave */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(251, 191, 36, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(251, 191, 36, 0.05) 0%, transparent 50%);
+      animation: glow 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes glow {
+      from { transform: translate(0, 0) rotate(0deg); }
+      to { transform: translate(-2%, -2%) rotate(2deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* Logo */
+    .logo {
+      width: 120px;
+      height: auto;
+      margin: 0 auto 2rem;
+      filter: drop-shadow(0 0 30px rgba(251, 191, 36, 0.3));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Título */
+    h1 {
+      font-family: 'Baloo 2', 'Arial Narrow', Impact, sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 40px rgba(251, 191, 36, 0.4);
+    }
+
+    .subtitle {
+      font-family: 'Rubik', 'Arial Narrow', sans-serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Card de informações */
+    .info-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 0;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .info-label {
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-value {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .info-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+      margin: 1.5rem auto;
+    }
+
+    /* Mensagem */
+    .message {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      margin-bottom: 2.5rem;
+    }
+
+    .message strong {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    /* Dado animado */
+    .dice-container {
+      margin: 2rem auto;
+      width: 60px;
+      height: 60px;
+      perspective: 200px;
+    }
+
+    .dice {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: roll 4s ease-in-out infinite;
+    }
+
+    @keyframes roll {
+      0%, 100% { transform: rotateX(0deg) rotateY(0deg); }
+      25% { transform: rotateX(90deg) rotateY(90deg); }
+      50% { transform: rotateX(180deg) rotateY(180deg); }
+      75% { transform: rotateX(270deg) rotateY(270deg); }
+    }
+
+    .dice-face {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(251, 191, 36, 0.9);
+      border: 2px solid #fbbf24;
+      border-radius: 0;
+    }
+
+    /* Pips (pontos) do dado */
+    .pip {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #0f172a;
+      border-radius: 50%;
+    }
+
+    /* Face 1: centro */
+    .pip-1 { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+    /* Face 2: diagonal */
+    .pip-2a { top: 12px; left: 12px; }
+    .pip-2b { bottom: 12px; right: 12px; }
+
+    /* Face 3: diagonal com centro */
+    .pip-3a { top: 12px; left: 12px; }
+    .pip-3b { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .pip-3c { bottom: 12px; right: 12px; }
+
+    /* Face 4: cantos */
+    .pip-4a { top: 12px; left: 12px; }
+    .pip-4b { top: 12px; right: 12px; }
+    .pip-4c { bottom: 12px; left: 12px; }
+    .pip-4d { bottom: 12px; right: 12px; }
+
+    /* Face 5: cantos + centro */
+    .pip-5a { top: 12px; left: 12px; }
+    .pip-5b { top: 12px; right: 12px; }
+    .pip-5c { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .pip-5d { bottom: 12px; left: 12px; }
+    .pip-5e { bottom: 12px; right: 12px; }
+
+    /* Face 6: duas colunas */
+    .pip-6a { top: 12px; left: 12px; }
+    .pip-6b { top: 12px; right: 12px; }
+    .pip-6c { top: 50%; left: 12px; transform: translateY(-50%); }
+    .pip-6d { top: 50%; right: 12px; transform: translateY(-50%); }
+    .pip-6e { bottom: 12px; left: 12px; }
+    .pip-6f { bottom: 12px; right: 12px; }
+
+    .dice-face:nth-child(1) { transform: translateZ(30px); } /* Face 1: frente */
+    .dice-face:nth-child(2) { transform: rotateY(90deg) translateZ(30px); } /* Face 2: direita */
+    .dice-face:nth-child(3) { transform: rotateX(90deg) translateZ(30px); } /* Face 3: topo */
+    .dice-face:nth-child(4) { transform: rotateX(-90deg) translateZ(30px); } /* Face 4: baixo */
+    .dice-face:nth-child(5) { transform: rotateY(-90deg) translateZ(30px); } /* Face 5: esquerda */
+    .dice-face:nth-child(6) { transform: rotateY(180deg) translateZ(30px); } /* Face 6: fundo */
+
+    /* Rodapé */
+    .footer {
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 2rem;
+    }
+
+    .footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: #fde68a;
+    }
+
+    /* Responsivo */
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem;
+      }
+
+      .logo {
+        width: 90px;
+      }
+
+      .info-card {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Logo -->
+    <img src="/assets/luud.svg" onerror="this.onerror=null;this.src='/assets/luud.png'" alt="LUUD" class="logo">
+
+    <!-- Título -->
+    <h1>Estamos em manutenção</h1>
+    <p class="subtitle">Em breve voltamos com tudo!</p>
+
+    <!-- Dado animado -->
+    <div class="dice-container">
+      <div class="dice">
+        <div class="dice-face"><div class="pip pip-1"></div></div>
+        <div class="dice-face"><div class="pip pip-2a"></div><div class="pip pip-2b"></div></div>
+        <div class="dice-face"><div class="pip pip-3a"></div><div class="pip pip-3b"></div><div class="pip pip-3c"></div></div>
+        <div class="dice-face"><div class="pip pip-4a"></div><div class="pip pip-4b"></div><div class="pip pip-4c"></div><div class="pip pip-4d"></div></div>
+        <div class="dice-face"><div class="pip pip-5a"></div><div class="pip pip-5b"></div><div class="pip pip-5c"></div><div class="pip pip-5d"></div><div class="pip pip-5e"></div></div>
+        <div class="dice-face"><div class="pip pip-6a"></div><div class="pip pip-6b"></div><div class="pip pip-6c"></div><div class="pip pip-6d"></div><div class="pip pip-6e"></div><div class="pip pip-6f"></div></div>
+      </div>
+    </div>
+
+    <!-- Card de informações -->
+    <div class="info-card">
+      <div class="info-label">Manutenção iniciada em</div>
+      <div class="info-value">31 de dezembro de 2026</div>
+      <div class="info-label" style="margin-top: 0.5rem;">às 18:00 (GMT-3)</div>
+      <div class="info-divider"></div>
+      <div class="info-label">Previsão de retorno</div>
+      <div class="info-value">1 de janeiro de 2027</div>
+      <div class="info-label" style="margin-top: 0.5rem;">às 00:30 (GMT-3)</div>
+    </div>
+
+    <!-- Mensagem -->
+    <p class="message">
+      Estamos trabalhando para trazer <strong>novidades incríveis</strong> para você!
+      Nossa equipe está realizando melhorias no jogo para tornar sua experiência ainda mais divertida.
+      <br><br>
+      Agradecemos a paciência e a compreensão.
+    </p>
+
+    <!-- Rodapé -->
+    <div class="footer">
+      © 2026 LUUD Studios™ — <a href="/">voltar ao início</a>
+    </div>
+  </div>
+</body>
+</html>

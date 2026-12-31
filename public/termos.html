@@ -4,139 +4,364 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Termos de Uso e Política de Privacidade - LUUD</title>
+
+    <!-- Idiomas do cliente: os dicionários são carregados antes da página. -->
+    <script src="/locales.js?v=20261122-2"></script>
+    <script src="/i18n.js?v=20261122-2"></script>
     <!-- Favicon do site: imagem da guia da página -->
     <link rel="icon" href="/assets/favicon.ico?v=3" type="image/x-icon" sizes="32x32">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Fontes do site -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700;900&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-      body {
-        font-family: 'Fredoka', sans-serif;
-        background: #0f172a;
-        color: #e2e8f0;
-        line-height: 1.6;
+      * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
       }
+
+      body {
+        font-family: 'DM Sans', 'Segoe UI', sans-serif;
+        background-color: #020617;
+        color: #e2e8f0;
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+
+      /* Fundo com brilho suave */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 10%, rgba(251, 191, 36, 0.06) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 90%, rgba(251, 191, 36, 0.04) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
       .container {
+        position: relative;
+        z-index: 1;
         max-width: 800px;
-        margin: 40px auto;
-        padding: 24px;
-        background: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 12px;
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        margin: 0 auto;
+        padding: 2rem;
       }
-      h1 {
+
+      /* Cabeçalho com logo */
+      .header {
         text-align: center;
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+      }
+
+      .logo {
+        width: 100px;
+        height: auto;
+        margin: 0 auto 1.5rem;
+        filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.3));
+      }
+
+      h1 {
+        font-family: 'Baloo 2', 'Arial Narrow', Impact, sans-serif;
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        font-weight: 800;
         color: #fbbf24;
-        font-size: 2rem;
-        margin-bottom: 24px;
         text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-bottom: 0.5rem;
+      }
+
+      .subtitle {
+        font-family: 'Rubik', sans-serif;
+        font-size: 1rem;
+        color: #94a3b8;
         letter-spacing: 0.05em;
       }
+
+      /* Títulos das seções */
       h2 {
-        color: #f1f5f9;
-        font-size: 1.25rem;
-        margin-top: 28px;
-        margin-bottom: 12px;
-        border-bottom: 1px solid #334155;
-        padding-bottom: 6px;
+        font-family: 'Baloo 2', 'Arial Narrow', Impact, sans-serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #fbbf24;
+        margin-top: 2.5rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid rgba(251, 191, 36, 0.3);
       }
+
+      /* Texto */
       p {
-        margin-bottom: 16px;
+        margin-bottom: 1.25rem;
         color: #cbd5e1;
         font-size: 0.95rem;
       }
+
+      strong {
+        color: #f1f5f9;
+        font-weight: 700;
+      }
+
+      /* Listas */
       ul {
-        margin-bottom: 16px;
-        padding-left: 24px;
+        margin-bottom: 1.25rem;
+        padding-left: 1.5rem;
         color: #cbd5e1;
       }
+
       li {
-        margin-bottom: 8px;
+        margin-bottom: 0.5rem;
       }
+
+      /* Links */
       a {
         color: #fbbf24;
         text-decoration: underline;
+        transition: color 0.2s;
       }
+
       a:hover {
-        color: #fcd34d;
+        color: #fde68a;
       }
+
+      /* Caixa de destaque */
       .highlight {
-        background: #1c2532;
+        background: rgba(251, 191, 36, 0.1);
         border-left: 4px solid #fbbf24;
-        padding: 12px 16px;
-        margin: 20px 0;
-        border-radius: 0 6px 6px 0;
+        padding: 1.25rem 1.5rem;
+        margin: 1.5rem 0;
       }
+
+      .highlight p {
+        margin-bottom: 0;
+        color: #e2e8f0;
+      }
+
+      /* Seções */
+      .section {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(51, 65, 85, 0.5);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Palavra PREMIUM: fonte DM Sans 900 */
+      .dm-sans-900 {
+        font-family: "DM Sans", sans-serif;
+        font-weight: 900;
+        font-style: normal;
+        letter-spacing: 0.1px;
+      }
+
+      /* Rodapé */
       .footer {
         text-align: center;
-        margin-top: 32px;
-        padding-top: 20px;
-        border-top: 1px solid #334155;
-        color: #94a3b8;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(251, 191, 36, 0.2);
+        color: #64748b;
+        font-family: 'Rubik', sans-serif;
         font-size: 0.85rem;
       }
+
+      .footer .brand {
+        color: #fbbf24;
+        font-weight: 700;
+      }
+
+      /* Barra de rolagem */
+      html,
+      * {
+        scrollbar-color: #475569 #020617;
+        scrollbar-width: thin;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #020617;
+      }
+
+      ::-webkit-scrollbar-corner {
+        background: #020617;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #475569;
+        border: 2px solid #020617;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #fbbf24;
+      }
+
+      ::-webkit-scrollbar-thumb:active {
+        background: #f59e0b;
+      }
+
+      /* Responsivo */
       @media (max-width: 640px) {
         .container {
-          margin: 20px 16px;
-          padding: 16px;
+          padding: 1.5rem 1rem;
+        }
+
+        .logo {
+          width: 80px;
+        }
+
+        h1 {
+          font-size: 1.5rem;
+        }
+
+        h2 {
+          font-size: 1.2rem;
+        }
+
+        .section {
+          padding: 1.25rem;
         }
       }
     </style>
   </head>
   <body>
     <div class="container">
-      <h1>LUUD - Termos de Uso e Política de Privacidade</h1>
+      <!-- Cabeçalho -->
+      <div class="header">
+        <img src="/assets/luud.svg" onerror="this.onerror=null;this.src='/assets/luud.png'" alt="LUUD" class="logo">
+        <h1>Termos de Uso e Política de Privacidade</h1>
+        <p class="subtitle">LUUD Studios™</p>
+      </div>
 
+      <!-- 1. Termos de Uso -->
       <h2>1. Termos de Uso</h2>
       <p>Bem-vindo ao LUUD, um jogo de Ludo online. Ao acessar ou utilizar o LUUD, você concorda com estes Termos de Uso. Caso não concorde, não utilize o site.</p>
 
       <div class="highlight">
-        <p><strong>Importante:</strong> Ao adquirir a Conta Premium do LUUD, você concorda expressamente com estes Termos de Uso e com a Política de Privacidade abaixo.</p>
+        <p><strong>Importante:</strong> Ao adquirir a Conta <span class="dm-sans-900">PREMIUM</span> do LUUD, você concorda expressamente com estes Termos de Uso e com a Política de Privacidade abaixo.</p>
       </div>
 
-      <p><strong>1.1 Aceitação dos Termos</strong><br>
-      Ao criar uma conta ou utilizar o LUUD, você declara que leu, compreendeu e aceita estes Termos de Uso em sua totalidade.</p>
+      <div class="section">
+        <p><strong>1.1 Aceitação dos Termos</strong><br>
+        Ao criar uma conta ou utilizar o LUUD, você declara que leu, compreendeu e aceita estes Termos de Uso em sua totalidade.</p>
 
-      <p><strong>1.2 Conta de Usuário</strong><br>
-      Você deve criar uma conta utilizando o Google para acessar as funcionalidades online. Você é responsável por manter seus dados de login em sigilo e por todas as atividades que ocorram sob sua conta.</p>
+        <p><strong>1.2 Conta de Usuário</strong><br>
+        Você deve criar uma conta utilizando o Google (Google OAuth) para acessar as funcionalidades online. Você é responsável por manter seus dados de login em sigilo e por todas as atividades que ocorram sob sua conta. É necessário ter pelo menos 13 anos de idade para utilizar o LUUD.</p>
 
-      <p><strong>1.3 Conta Premium</strong><br>
-      A Conta Premium é um pagamento único vitalício que desbloqueia benefícios exclusivos, como alteração de nickname, cor terciária do perfil, selo Premium e acesso ao modo Liga. O pagamento é processado via Pix e a ativação ocorre após confirmação do recebimento.</p>
+        <p><strong>1.3 Conta <span class="dm-sans-900">PREMIUM</span></strong><br>
+        A Conta <span class="dm-sans-900">PREMIUM</span> é um pagamento único vitalício de R$ 19,90 (dezenove reais e noventa centavos) via Pix, sem mensalidade ou cobrança recorrente. Os benefícios incluem:</p>
+        <ul>
+          <li>Dobro de XP no Passe de Temporada</li>
+          <li>Trilha <span class="dm-sans-900">PREMIUM</span> do Passe: 30 níveis com moedas e boosts</li>
+          <li>Baú diário com mais XP em toda partida</li>
+          <li>Liga completa: partidas classificativas, tier e ranking</li>
+          <li>Selo <span class="dm-sans-900">PREMIUM</span> no perfil, no placar e na Liga</li>
+          <li>Cores exclusivas: 3 cores no perfil + cores personalizadas (seletor hexadecimal)</li>
+          <li>Nickname editável a qualquer momento</li>
+          <li>Histórico completo: todas as suas partidas, sem prazo de expiração</li>
+          <li>Sem anúncios: jogue sem interrupções</li>
+        </ul>
+        <p>O pagamento é processado via gateway de pagamento Pix e a ativação ocorre após confirmação do recebimento. O acesso é vitalício e vinculado à conta Google utilizada no momento da compra.</p>
 
-      <p><strong>1.4 Conduta do Usuário</strong><br>
-      É proibido utilizar nomes ofensivos, discriminatórios, sexuais ou de ódio (conforme nossa política de nomes), bem como utilizar trapaças, hacks ou qualquer meio que viole a integridade do jogo. O LUUD se reserva o direito de suspender ou banir contas que descumpram estas regras.</p>
+        <p><strong>1.4 Conduta do Usuário</strong><br>
+        É proibido utilizar nomes ofensivos, discriminatórios, sexuais ou de ódio (conforme nossa política de nomes), bem como utilizar trapaças, hacks ou qualquer meio que viole a integridade do jogo. É proibido assediar, ameaçar ou enviar conteúdo impróprio a outros jogadores via mensagens privadas. O LUUD se reserva o direito de suspender ou banir contas que descumpram estas regras.</p>
 
-      <p><strong>1.5 Limitação de Responsabilidade</strong><br>
-      O LUUD é fornecido "como está", sem garantias de qualquer tipo. Não nos responsabilizamos por interrupções, falhas técnicas ou perdas decorrentes do uso do site.</p>
+        <p><strong>1.5 Propriedade Intelectual</strong><br>
+        Todo o conteúdo do LUUD, incluindo código, design, logotipos, marcas e elementos visuais, é propriedade da LUUD Studios™ e protegido por leis de propriedade intelectual. É proibida a reprodução, distribuição ou engenharia reversa sem autorização expressa.</p>
 
+        <p><strong>1.6 Manutenção e Disponibilidade</strong><br>
+        O LUUD pode passar por períodos de manutenção programada, previamente comunicados na interface do jogo. Não garantimos disponibilidade ininterrupta do serviço e não nos responsabilizamos por perdas decorrentes de interrupções.</p>
+
+        <p><strong>1.7 Limitação de Responsabilidade</strong><br>
+        O LUUD é fornecido "como está", sem garantias de qualquer tipo. Não nos responsabilizamos por interrupções, falhas técnicas ou perdas decorrentes do uso do site.</p>
+
+        <p><strong>1.8 Encerramento de Conta</strong><br>
+        Você pode solicitar a exclusão de sua conta a qualquer momento. Ao encerrar a conta, seus dados pessoais serão removidos, conforme descrito na Política de Privacidade. A LUUD Studios™ se reserva o direito de encerrar contas que violem estes Termos.</p>
+      </div>
+
+      <!-- 2. Política de Privacidade -->
       <h2>2. Política de Privacidade</h2>
       <p>Sua privacidade é importante para nós. Esta Política de Privacidade explica quais informações coletamos e como as utilizamos.</p>
 
-      <p><strong>2.1 Informações Coletadas</strong><br>
-      Coletamos apenas o necessário para funcionamento do jogo: seu e-mail, nome de exibição (nickname), foto de perfil do Google e dados de login via Google OAuth. Não coletamos dados sensíveis.</p>
+      <div class="section">
+        <p><strong>2.1 Informações Coletadas</strong><br>
+        Coletamos as seguintes informações para funcionamento do jogo:</p>
+        <ul>
+          <li><strong>Dados de conta:</strong> e-mail, nome de exibição (nickname), foto de perfil do Google (via Google OAuth)</li>
+          <li><strong>Dados de jogo:</strong> histórico de partidas (resultado, placar, data, duração), progresso (XP, níveis, missões), estatísticas</li>
+          <li><strong>Configurações de perfil:</strong> cores personalizadas, preferências de notificação</li>
+          <li><strong>Social:</strong> lista de amigos, solicitações de amizade, mensagens privadas entre amigos</li>
+          <li><strong>Transações:</strong> registros de pagamento da Conta <span class="dm-sans-900">PREMIUM</span> (via gateway Pix)</li>
+        </ul>
+        <p>Não coletamos dados sensíveis (como informações de cartão de crédito, CPF ou documentos pessoais).</p>
 
-      <p><strong>2.2 Uso das Informações</strong><br>
-      As informações são usadas para: autenticar sua conta, exibir seu perfil no jogo, permitir solicitações de amizade, salvar histórico de partidas e processar o pagamento da Conta Premium.</p>
+        <p><strong>2.2 Uso das Informações</strong><br>
+        As informações são usadas para:</p>
+        <ul>
+          <li>Autenticar sua conta e gerenciar seu perfil</li>
+          <li>Exibir seu perfil, nickname e cores no jogo</li>
+          <li>Permitir solicitações de amizade e mensagens privadas</li>
+          <li>Salvar e exibir histórico de partidas e progresso</li>
+          <li>Processar o pagamento da Conta <span class="dm-sans-900">PREMIUM</span></li>
+          <li>Funcionalidades do Passe de Batalha, missões e modo Liga</li>
+          <li>Enviar notificações sobre mensagens e recompensas disponíveis</li>
+        </ul>
 
-      <p><strong>2.3 Compartilhamento de Dados</strong><br>
-      Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros, exceto quando necessário para processar pagamentos (via gateway de pagamento Pix) ou por exigência legal.</p>
+        <p><strong>2.3 Retenção de Dados</strong><br>
+        Seus dados são mantidos enquanto sua conta estiver ativa. O histórico de partidas é limitado às <strong>50 partidas mais recentes</strong> ou <strong>180 dias</strong>, o que ocorrer primeiro (para contas gratuitas). Contas <span class="dm-sans-900">PREMIUM</span> têm histórico completo sem prazo de expiração. Mensagens privadas são mantidas até serem excluídas por você ou pelo destinatário.</p>
 
-      <p><strong>2.4 Segurança</strong><br>
-      Adotamos medidas de segurança razoáveis para proteger suas informações, incluindo criptografia em trânsito (HTTPS) e autenticação via Google OAuth.</p>
+        <p><strong>2.4 Compartilhamento de Dados</strong><br>
+        Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros, exceto quando necessário para:</p>
+        <ul>
+          <li>Processar pagamentos (via gateway de pagamento Pix)</li>
+          <li>Autenticação (via Google OAuth)</li>
+          <li>Exigência legal ou proteção de direitos</li>
+        </ul>
 
-      <p><strong>2.5 Seus Direitos</strong><br>
-      Você pode acessar, corrigir ou solicitar a exclusão de seus dados pessoais a qualquer momento entrando em contato conosco.</p>
+        <p><strong>2.5 Cookies e Armazenamento Local</strong><br>
+        O LUUD utiliza armazenamento local do navegador (localStorage) para salvar preferências como idioma, cores do perfil e configurações de notificação. Não utilizamos cookies de rastreamento ou publicidade.</p>
 
+        <p><strong>2.6 Segurança</strong><br>
+        Adotamos medidas de segurança razoáveis para proteger suas informações, incluindo criptografia em trânsito (HTTPS) e autenticação via Google OAuth. Mensagens privadas são transmitidas por conexão segura.</p>
+
+        <p><strong>2.7 Seus Direitos</strong><br>
+        Você pode:</p>
+        <ul>
+          <li>Acessar seus dados pessoais a qualquer momento</li>
+          <li>Corrigir informações incorretas</li>
+          <li>Solicitar a exclusão de sua conta e dados</li>
+          <li>Exportar seus dados</li>
+          <li>Revogar o acesso do LUUD à sua conta Google</li>
+        </ul>
+        <p>Para exercer esses direitos, entre em contato conosco através dos canais disponíveis no site.</p>
+
+        <p><strong>2.8 Crianças e Adolescentes</strong><br>
+        O LUUD não é direcionado a menores de 13 anos. Se tomarmos conhecimento de que coletamos dados de uma criança abaixo dessa idade, tomaremos medidas para excluir essas informações.</p>
+      </div>
+
+      <!-- 3. Alterações -->
       <h2>3. Alterações a Estes Termos</h2>
-      <p>Podemos atualizar estes Termos de Uso e Política de Privacidade periodicamente. Recomendamos que você os revise ocasionalmente. O uso contínuo do LUUD após as alterações constitui aceitação dos novos termos.</p>
+      <div class="section">
+        <p>Podemos atualizar estes Termos de Uso e Política de Privacidade periodicamente. Recomendamos que você os revise ocasionalmente. O uso contínuo do LUUD após as alterações constitui aceitação dos novos termos. Alterações significativas serão comunicadas na interface do jogo.</p>
+      </div>
 
+      <!-- 4. Contato -->
       <h2>4. Contato</h2>
-      <p>Para dúvidas sobre estes Termos de Uso ou Política de Privacidade, entre em contato conosco através dos canais disponíveis no site.</p>
+      <div class="section">
+        <p>Para dúvidas sobre estes Termos de Uso ou Política de Privacidade, entre em contato conosco através dos canais disponíveis no site.</p>
+      </div>
 
+      <!-- Rodapé -->
       <div class="footer">
-        LUUD Studios™ &copy; 2026<br>
-        Última atualização: 04 de novembro de 2026
+        <span class="brand">LUUD Studios™</span> &copy; 2027<br>
+        Última atualização: 1 de janeiro de 2027
       </div>
     </div>
   </body>
