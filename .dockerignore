@@ -1,0 +1,18 @@
+# Ambiente local: nunca entra na imagem de produção.
+# A configuração de produção vem do fly.toml (env) e dos segredos do
+# app no Fly (DATABASE_URL, PIX_API_TOKEN, PIX_WEBHOOK_SECRET).
+.env
+.env.local
+clientID.env
+
+# Dados locais de desenvolvimento: contas, sessões, partidas, pagamentos
+# e o SQLite. Em produção o local store é o JSON em data/ — se estes
+# arquivos subissem, o servidor passaria a servir dados de teste.
+data/
+
+# Dependências: o Dockerfile já roda `npm install --production`.
+node_modules/
+
+# Controle de versão e logs.
+.git
+*.log
