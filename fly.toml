@@ -6,6 +6,17 @@ primary_region = "gru"
 
 [env]
   PORT = "4000"
+  # Sem NODE_ENV=production o servidor sobe em modo de desenvolvimento:
+  # as rotas /api/dev/login e /api/dev/cleanup ficam abertas, as contas
+  # de teste aparecem em /api/auth/config, os cookies saem sem Secure e
+  # o Pix roda em modo "stub" (liberando Premium sem pagamento).
+  NODE_ENV = "production"
+  # URL pública usada nos callbacks (OAuth e Pix).
+  PUBLIC_URL = "https://luud.com.br"
+  # Gateway Pix real. Exige PIX_API_TOKEN (e PIX_WEBHOOK_SECRET) nos
+  # segredos do app; sem eles o checkout responde 503 em vez de liberar
+  # pagamento fake.
+  PIX_GATEWAY = "mercadopago"
 
 [http_service]
   internal_port = 4000

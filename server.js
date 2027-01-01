@@ -24,7 +24,15 @@ loadEnvFile();
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
+
+/* Client ID público do OAuth do Google (o navegador já recebe ele em
+   /api/auth/config, então não é segredo). Versionado aqui porque o
+   arquivo .env é local e NÃO sobe para o servidor: sem este padrão,
+   um deploy sem .env (ou sem a variável no ambiente) quebrava o login
+   com o aviso "Login Google ainda não configurado". A variável de
+   ambiente GOOGLE_CLIENT_ID continua tendo prioridade. */
+const GOOGLE_CLIENT_ID_DEFAULT = '644510474342-i58vh013guqai7msoe3kgtma3gdrva6d.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID_DEFAULT;
 const NODE_ENV = process.env.NODE_ENV || 'development';
 const COOKIE_NAME = 'luud_session';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7;

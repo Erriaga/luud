@@ -12,14 +12,15 @@
    (1.1 em diante) as duas regras batem exatamente: 50 dias de passe
    e 2 dias de folga antes do fim da versão.
 
-   SIMULAÇÃO DE VERSÃO
+   SIMULAÇÃO DE VERSÃO (somente no Servidor de Testes)
    O relógio do Servidor de Testes fica posicionado dentro da janela
    da versão 1.1 (15/01/2027, 12h de Brasília): assim a 1.1 está NO AR
    e a 1.0 ENCERRADA, simulando a virada de versão sem depender da data
    real em que o servidor é iniciado. O deslocamento em dias é
    recalculado a cada início do processo para continuar caindo na 1.1.
-   Para usar outro deslocamento, defina VERSION_SIMULATION_OFFSET_DAYS
-   (0 volta ao relógio real).
+   Em produção (NODE_ENV=production) o deslocamento é zero e o relógio
+   é o real. Para forçar outro deslocamento, defina
+   VERSION_SIMULATION_OFFSET_DAYS (0 volta ao relógio real).
 ------------------------------------------------------------------ */
 
 'use strict';
@@ -42,16 +43,36 @@ const VERSION_WINDOWS = [
   { version: '2.0', title: 'A Grande Rolagem', start: '2027-11-09', end: '2027-12-31', major: true }
 ];
 
-/* Relógio posicionado no meio da versão 1.1 (12h de Brasília) */
+/* Relógio posicionado no meio da versão 1.1 (12h de Brasília).
+   A simulação é do Servidor de Testes: em produção o calendário usa o
+   relógio REAL. Sem esse guarda, luud.com.br rodava ~14 dias à frente
+   (o Passe terminaria antes da hora e a virada de versão sairia cedo).
+   O valor é resolvido no primeiro uso — depois do carregamento do .env —
+   para valer em qualquer ambiente. */
 const SIMULATED_TARGET_MS = Date.parse('2027-01-15T15:00:00.000Z');
-const SIMULATION_OFFSET_DAYS = (() => {
+
+let simulationOffsetDaysCache;
+function simulationOffsetDays() {
+  if (simulationOffsetDaysCache !== undefined) return simulationOffsetDaysCache;
+
+  // Ajuste explícito continua valendo em qualquer ambiente.
   const rawEnv = process.env.VERSION_SIMULATION_OFFSET_DAYS;
   if (rawEnv !== undefined && String(rawEnv).trim() !== '') {
     const raw = Number(rawEnv);
-    if (Number.isFinite(raw)) return raw;
+    if (Number.isFinite(raw)) {
+      simulationOffsetDaysCache = raw;
+      return raw;
+    }
   }
-  return Math.round((SIMULATED_TARGET_MS - Date.now()) / DAY_MS);
-})();
+
+  if (String(process.env.NODE_ENV || '').trim().toLowerCase() === 'production') {
+    simulationOffsetDaysCache = 0;
+    return 0;
+  }
+
+  simulationOffsetDaysCache = Math.round((SIMULATED_TARGET_MS - Date.now()) / DAY_MS);
+  return simulationOffsetDaysCache;
+}
 
 function toMs(value) {
   if (value instanceof Date) return value.getTime();
@@ -62,7 +83,7 @@ function toMs(value) {
 
 /* Relógio do Servidor de Testes (adiantado pela simulação) */
 function simulatedNowMs(now) {
-  return toMs(now) + SIMULATION_OFFSET_DAYS * DAY_MS;
+  return toMs(now) + simulationOffsetDays() * DAY_MS;
 }
 
 function simulatedNow(now) {
@@ -141,7 +162,7 @@ function describeVersions(now) {
     start: current.start,
     end: current.end,
     status: current.status,
-    simulationOffsetDays: SIMULATION_OFFSET_DAYS,
+    simulationOffsetDays: simulationOffsetDays(),
     simulatedNow: new Date(nowMs).toISOString(),
     passDurationDays: PASS_DURATION_DAYS,
     passEndBufferDays: PASS_END_BUFFER_DAYS,
@@ -154,7 +175,7 @@ module.exports = {
   PASS_DURATION_DAYS,
   PASS_END_BUFFER_DAYS,
   VERSION_WINDOWS,
-  SIMULATION_OFFSET_DAYS,
+  simulationOffsetDays,
   parseVersionDate,
   versionWindow,
   versionStatus,
